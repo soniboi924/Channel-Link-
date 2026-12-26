@@ -2,18 +2,28 @@
 <html>
 <head>
 <meta charset="utf-8">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body style="background:#17212b">
+<body style="background:#17212b;color:#fff;font:18px sans-serif;padding:20px">
+<div id="log">1. Page loaded<br></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-const links = {1:"_ZB82V1xgIA2NTY0"};
-const c = new URLSearchParams(location.search).get("c") || "1";
-window.onload = () => {
+const log = t => document.getElementById("log").innerHTML += t + "<br>";
+try {
   const tg = Telegram.WebApp;
   tg.ready();
-  setTimeout(() => tg.openTelegramLink("https://t.me/+" + links[c]), 700);
-  setTimeout(() => tg.close(), 2500);
-};
+  log("2. Telegram " + tg.version + " " + tg.platform);
+  setTimeout(() => {
+    tg.openTelegramLink("https://t.me/+_ZB82V1xgIA2NTY0");
+    log("3. Channel link sent");
+  }, 1000);
+  setTimeout(() => {
+    log("4. Closing");
+    tg.close();
+  }, 5000);
+} catch (e) {
+  log("Error: " + e.message);
+}
 </script>
 </body>
 </html>
