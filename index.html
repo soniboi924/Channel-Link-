@@ -4,32 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:linear-gradient(160deg,#17212b,#2b1d52);color:#fff;font-family:sans-serif;text-align:center}
-.card{width:80%;max-width:320px;padding:32px 24px;border-radius:24px;background:rgba(255,255,255,.08)}
-.icon{font-size:64px}
-p{color:#b8c2cc}
-button{width:100%;padding:16px;border:0;border-radius:14px;font-size:18px;font-weight:bold;
-background:#2ea6ff;color:#fff}
+body{margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle at top,#e3262f,#8b0000 60%,#3d0006);font-family:sans-serif;text-align:center}
+.card{position:relative;z-index:2;width:78%;max-width:320px;padding:32px 22px;border-radius:28px;
+background:#fff8ec;border:4px solid #d4af37;box-shadow:0 0 35px #ffd70088}
+.icon{font-size:64px;animation:swing 2s ease-in-out infinite alternate}
+h1{margin:8px 0;font:700 44px 'Mountains of Christmas',cursive;color:#c1121f;text-shadow:2px 2px #d4af37}
+p{color:#14532d;font-weight:bold}
+button{width:100%;padding:16px;border:2px solid #d4af37;border-radius:50px;font-size:18px;font-weight:bold;
+color:#fff;background:linear-gradient(90deg,#c1121f,#146b3a);animation:pulse 1.4s infinite}
+.fall{position:fixed;top:-40px;z-index:1;color:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes swing{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="icon">💰</div>
-  <h2>comCrypto</h2>
-  <p>Join our channel to continue earning</p>
-  <button id="join">🚀 Join Channel</button>
+  <div class="icon">🎅</div>
+  <h1>comCrypto</h1>
+  <p>🎄 Merry Christmas! Join our channel to continue earning 🎁</p>
+  <button id="join">🔔 Join Channel</button>
 </div>
 <script>
+const items = ["❄","❅","❆","•","🌸","🌺"];
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement("span");
+  s.className = "fall";
+  s.textContent = items[i % items.length];
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = 10 + Math.random() * 18 + "px";
+  s.style.animationDuration = 5 + Math.random() * 7 + "s";
+  s.style.animationDelay = -Math.random() * 10 + "s";
+  document.body.appendChild(s);
+}
 const links = {1:"NEWCODE"};
 const c = new URLSearchParams(location.search).get("c") || "1";
-Telegram.WebApp.ready();
-Telegram.WebApp.expand();
 document.getElementById("join").onclick = () => {
   Telegram.WebApp.openTelegramLink("https://t.me/+" + links[c]);
   setTimeout(() => Telegram.WebApp.close(), 1500);
 };
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
 </script>
 </body>
 </html>
