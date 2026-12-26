@@ -27,7 +27,7 @@ button.ok{background:#146b3a;opacity:.75}
 <div class="card">
   <div class="icon">🎅</div>
   <h1>comCrypto</h1>
-  <p>🎄 Christmas Tasks 🎁</p>
+  <p>🎄 Christmas Survey 🎁</p>
   <h3 id="count"></h3>
   <div class="track"><div id="fill"></div></div>
   <p id="status"></p>
@@ -49,7 +49,7 @@ const ID = "2136708813914792302";
 const CODE = "XMAS26";
 const user = Telegram.WebApp.initDataUnsafe.user;
 const KEY = "done_" + ID + "_" + (user ? user.id : "guest");
-const tasks = [
+const steps = [
   ["🐦 Tweet", "https://x.com/intent/tweet?text=Join%20comCrypto%20%40com_crypto"],
   ["🔁 Repost", "https://x.com/intent/retweet?tweet_id=" + ID],
   ["❤️ Like", "https://x.com/intent/like?tweet_id=" + ID]
@@ -63,7 +63,7 @@ function draw() {
   document.getElementById("fill").style.width = (done.length / 3 * 100) + "%";
   const list = document.getElementById("list");
   list.innerHTML = "";
-  tasks.forEach(([name, url], i) => {
+  steps.forEach(([name, url], i) => {
     const b = document.createElement("button");
     b.textContent = done.includes(i) ? "✅ " + name : name;
     if (done.includes(i)) b.className = "ok";
@@ -74,7 +74,7 @@ function draw() {
     };
     list.appendChild(b);
   });
-  if (done.length === 3) statusText.textContent = "🎁 Your code: " + CODE + ". Close this and tap Claim Reward.";
+  if (done.length === 3) statusText.textContent = "🎁 Your survey code: " + CODE + ". Close this and tap Claim Reward.";
 }
 
 function finish() {
