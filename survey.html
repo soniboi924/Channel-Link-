@@ -45,8 +45,10 @@ for (let i = 0; i < 45; i++) {
   s.style.animationDelay = -Math.random() * 10 + "s";
   document.body.appendChild(s);
 }
-const ID = "1234567890";
+const ID = "2136708813914792302";
 const CODE = "XMAS26";
+const user = Telegram.WebApp.initDataUnsafe.user;
+const KEY = "done_" + ID + "_" + (user ? user.id : "guest");
 const tasks = [
   ["🐦 Tweet", "https://x.com/intent/tweet?text=Join%20comCrypto%20%40com_crypto"],
   ["🔁 Repost", "https://x.com/intent/retweet?tweet_id=" + ID],
@@ -54,7 +56,7 @@ const tasks = [
 ];
 const statusText = document.getElementById("status");
 let done = [], pending = null;
-try { done = JSON.parse(localStorage.getItem("done_" + ID)) || []; } catch (e) {}
+try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
 
 function draw() {
   document.getElementById("count").textContent = done.length + " of 3 completed";
@@ -82,7 +84,7 @@ function finish() {
   statusText.textContent = "⏳ Loading...";
   setTimeout(() => {
     if (!done.includes(i)) done.push(i);
-    try { localStorage.setItem("done_" + ID, JSON.stringify(done)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
     statusText.textContent = "";
     draw();
   }, 2000);
