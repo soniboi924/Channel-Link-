@@ -6,17 +6,20 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body style="text-align:center;padding-top:40vh;background:#17212b">
-<button id="join" style="font-size:20px;padding:14px 40px">Join Channel</button>
+<button id="join" style="display:none;font-size:20px;padding:14px 40px">Join Channel</button>
 <script>
 const links = {1:"_ZB82V1xgIA2NTY0"};
 const c = new URLSearchParams(location.search).get("c") || "1";
-const url = "https://t.me/+" + links[c];
+const code = links[c];
+const btn = document.getElementById("join");
 function join() {
-  Telegram.WebApp.openTelegramLink(url);
+  Telegram.WebApp.openTelegramLink("https://t.me/+" + code);
 }
-document.getElementById("join").onclick = join;
+btn.onclick = join;
 Telegram.WebApp.ready();
-setTimeout(join, 300);
+join();
+setTimeout(() => { location.href = "tg://join?invite=" + code; }, 800);
+setTimeout(() => { btn.style.display = "inline-block"; }, 2500);
 </script>
 </body>
 </html>
