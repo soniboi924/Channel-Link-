@@ -3,27 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body style="background:#17212b;color:#fff;font:18px sans-serif;padding:20px">
-<div id="log">1. Page loaded<br></div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+Testing public link...
 <script>
-const log = t => document.getElementById("log").innerHTML += t + "<br>";
-try {
-  const tg = Telegram.WebApp;
-  tg.ready();
-  log("2. Telegram " + tg.version + " " + tg.platform);
-  setTimeout(() => {
-    tg.openTelegramLink("https://t.me/+_ZB82V1xgIA2NTY0");
-    log("3. Channel link sent");
-  }, 1000);
-  setTimeout(() => {
-    log("4. Closing");
-    tg.close();
-  }, 5000);
-} catch (e) {
-  log("Error: " + e.message);
-}
+window.onload = () => {
+  Telegram.WebApp.ready();
+  setTimeout(() => Telegram.WebApp.openTelegramLink("https://t.me/RewardTv_1"), 1000);
+};
 </script>
 </body>
 </html>
