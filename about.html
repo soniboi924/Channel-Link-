@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>comCrypto</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#8b0000;color:#14532d;font:16px/1.5 sans-serif}
+main{position:relative;z-index:2;max-width:440px;margin:auto;padding:20px 16px}
+h1{margin:0;text-align:center;color:#fff8ec;font:700 52px 'Mountains of Christmas',cursive;text-shadow:3px 3px #146b3a}
+header p{text-align:center;color:#fff8ec;margin:4px 0 20px}
+section{background:#fff8ec;border:3px solid #d4af37;border-radius:20px;padding:16px 18px;margin-bottom:14px}
+h2{margin:0 0 8px;color:#c1121f;font:700 26px 'Mountains of Christmas',cursive}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #d4af37}
+.row:last-child{border:0}
+.row b{color:#c1121f;white-space:nowrap}
+ol{margin:0;padding-left:20px}
+button{width:100%;padding:16px;border:2px solid #d4af37;border-radius:50px;background:#146b3a;color:#fff;font-size:18px;font-weight:bold}
+.fall{position:fixed;top:-30px;z-index:1;color:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fall{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>comCrypto</h1>
+    <p>Watch, invite and earn crypto 🎄</p>
+  </header>
+  <section>
+    <h2>Ways to earn</h2>
+    <div class="row"><span>Watch a set of 3 ads, every hour</span><b>500</b></div>
+    <div class="row"><span>Invite a new friend who completes the steps</span><b>500</b></div>
+    <div class="row"><span>Your friend completes an ad set</span><b>100</b></div>
+    <div class="row"><span>Complete a survey</span><b>500</b></div>
+    <div class="row"><span>Your friend claims a survey</span><b>100</b></div>
+    <div class="row"><span>Welcome bonus</span><b>100</b></div>
+  </section>
+  <section>
+    <h2>Redeem your coins</h2>
+    At 20,000 coins, request a payout to your USDT wallet (TRC20 or BEP20). Requests are reviewed first. Fake accounts and automated activity may be disqualified.
+  </section>
+  <section>
+    <h2>How to start</h2>
+    <ol>
+      <li>Tap Start in the bot.</li>
+      <li>Join the required channels.</li>
+      <li>Earn from ads, surveys and invites.</li>
+      <li>Redeem when you reach the minimum.</li>
+    </ol>
+    <p>Need help? Contact an agent in the bot. Rewards depend on ad and survey availability and are not guaranteed income.</p>
+  </section>
+  <button id="go">Start earning</button>
+  <button id="help" style="margin-top:10px;background:#c1121f">Support agent</button>
+</main>
+<script>
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement("span");
+  s.className = "fall";
+  s.textContent = ["❄","❅","🌸"][i % 3];
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = 6 + Math.random() * 6 + "s";
+  s.style.animationDelay = -Math.random() * 10 + "s";
+  document.body.appendChild(s);
+}
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+function open_(url) {
+  if (tg && tg.initData) { tg.openTelegramLink(url); setTimeout(() => tg.close(), 1500); }
+  else location.href = url;
+}
+document.getElementById("go").onclick = () => open_("https://t.me/com_CryptoBOT?start=");
+document.getElementById("help").onclick = () => open_("https://t.me/comCryptoUsagent");
+</script>
+</body>
+</html>
