@@ -1,0 +1,9 @@
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+const links = {1:"LINK1",2:"LINK2",3:"LINK3",4:"LINK4",5:"LINK5",6:"LINK6",7:"LINK7"};
+const code = links[new URLSearchParams(location.search).get("c")];
+if (code) {
+  Telegram.WebApp.openTelegramLink("https://t.me/+" + code);
+  setTimeout(() => Telegram.WebApp.close(), 500);
+}
+</script>
