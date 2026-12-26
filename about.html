@@ -54,6 +54,8 @@ button{width:100%;padding:16px;border:2px solid #d4af37;border-radius:50px;backg
   </section>
   <button id="go">Start earning</button>
   <button id="help" style="margin-top:10px;background:#c1121f">Support agent</button>
+  <button id="x" style="margin-top:10px;background:#000">Follow us on X</button>
+  <button id="news" style="margin-top:10px;background:#1d6fb8">Official community</button>
 </main>
 <script>
 for (let i = 0; i < 30; i++) {
@@ -73,6 +75,8 @@ function open_(url) {
 }
 document.getElementById("go").onclick = () => open_("https://t.me/com_CryptoBOT?start=");
 document.getElementById("help").onclick = () => open_("https://t.me/comCryptoUsagent");
+document.getElementById("x").onclick = () => tg && tg.initData ? tg.openLink("https://x.com/com_Crypto") : location.href = "https://x.com/com_Crypto";
+document.getElementById("news").onclick = () => open_("https://t.me/com_Cryptonews");
 </script>
 </body>
 </html>
