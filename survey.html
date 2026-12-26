@@ -46,7 +46,7 @@ for (let i = 0; i < 45; i++) {
   document.body.appendChild(s);
 }
 const ID = "2136708813914792302";
-const CODE = "XMAS26";
+const CODE = new URLSearchParams(location.search).get("code");
 const user = Telegram.WebApp.initDataUnsafe.user;
 const KEY = "done_" + ID + "_" + (user ? user.id : "guest");
 const steps = [
