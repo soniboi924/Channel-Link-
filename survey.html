@@ -4,25 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:24px;background:#8b0000;color:#fff;font-family:sans-serif;text-align:center}
-button{width:100%;margin:8px 0;padding:16px;border:0;border-radius:14px;font-size:18px;font-weight:bold;background:#fff8ec;color:#c1121f}
-progress{width:100%;height:18px}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle at top,#e3262f,#8b0000 60%,#3d0006) fixed;font-family:sans-serif;text-align:center}
+.card{position:relative;z-index:2;width:80%;max-width:330px;margin:20px 0;padding:24px 20px;border-radius:28px;
+background:#fff8ec;border:4px solid #d4af37;box-shadow:0 0 35px #ffd70088;color:#14532d}
+.icon{font-size:56px;animation:swing 2s ease-in-out infinite alternate}
+h1{margin:6px 0;font:700 40px 'Mountains of Christmas',cursive;color:#c1121f;text-shadow:2px 2px #d4af37}
+.track{height:16px;border-radius:20px;background:#eadfca;overflow:hidden}
+#fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#c1121f 0 10px,#146b3a 10px 20px);transition:width .6s}
+button{width:100%;margin-top:12px;padding:15px;border:2px solid #d4af37;border-radius:50px;font-size:18px;
+font-weight:bold;color:#fff;background:linear-gradient(90deg,#c1121f,#146b3a)}
+button.ok{background:#146b3a;opacity:.75}
+#status{font-weight:bold;min-height:22px}
+.fall{position:fixed;top:-40px;z-index:1;color:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+@keyframes swing{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 </style>
 </head>
 <body>
-<h2>comCrypto Tasks</h2>
-<h3 id="count"></h3>
-<progress id="bar" max="3" value="0"></progress>
-<p id="status"></p>
-<div id="list"></div>
+<div class="card">
+  <div class="icon">🎅</div>
+  <h1>comCrypto</h1>
+  <p>🎄 Christmas Tasks 🎁</p>
+  <h3 id="count"></h3>
+  <div class="track"><div id="fill"></div></div>
+  <p id="status"></p>
+  <div id="list"></div>
+</div>
 <script>
+const items = ["❄","❅","❆","•","🌸","🌺"];
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement("span");
+  s.className = "fall";
+  s.textContent = items[i % items.length];
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = 10 + Math.random() * 18 + "px";
+  s.style.animationDuration = 5 + Math.random() * 7 + "s";
+  s.style.animationDelay = -Math.random() * 10 + "s";
+  document.body.appendChild(s);
+}
 const ID = "1234567890";
 const CODE = "XMAS26";
 const tasks = [
-  ["Tweet", "https://x.com/intent/tweet?text=Join%20comCrypto%20%40com_crypto"],
-  ["Repost", "https://x.com/intent/retweet?tweet_id=" + ID],
-  ["Like", "https://x.com/intent/like?tweet_id=" + ID]
+  ["🐦 Tweet", "https://x.com/intent/tweet?text=Join%20comCrypto%20%40com_crypto"],
+  ["🔁 Repost", "https://x.com/intent/retweet?tweet_id=" + ID],
+  ["❤️ Like", "https://x.com/intent/like?tweet_id=" + ID]
 ];
 const statusText = document.getElementById("status");
 let done = [], pending = null;
@@ -30,12 +58,13 @@ try { done = JSON.parse(localStorage.getItem("done_" + ID)) || []; } catch (e) {
 
 function draw() {
   document.getElementById("count").textContent = done.length + " of 3 completed";
-  document.getElementById("bar").value = done.length;
+  document.getElementById("fill").style.width = (done.length / 3 * 100) + "%";
   const list = document.getElementById("list");
   list.innerHTML = "";
   tasks.forEach(([name, url], i) => {
     const b = document.createElement("button");
     b.textContent = done.includes(i) ? "✅ " + name : name;
+    if (done.includes(i)) b.className = "ok";
     b.onclick = () => {
       pending = i;
       Telegram.WebApp.openLink(url);
