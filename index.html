@@ -25,7 +25,7 @@ color:#fff;background:linear-gradient(90deg,#c1121f,#146b3a);animation:pulse 1.4
 <div class="card">
   <div class="icon">🎅</div>
   <h1>comCrypto</h1>
-  <p>🎄 Merry Christmas! Join our channel to continue earning 🎁</p>
+  <p>🎄 Merry Christmas! Follow us to continue earning 🎁</p>
   <button id="join">🔔 Join Channel</button>
 </div>
 <script>
@@ -40,10 +40,21 @@ for (let i = 0; i < 45; i++) {
   s.style.animationDelay = -Math.random() * 10 + "s";
   document.body.appendChild(s);
 }
-const links = {1:"_ZB82V1xgIA2NTY0"};
+const links = {
+  1:"https://x.com/com_crypto",
+  2:"https://t.me/com_Cryptonews",
+  3:"https://t.me/+_ZB82V1xgIA2NTY0",
+  4:"https://t.me/+O397DdBg_s9lYmE0",
+  5:"https://t.me/+862lRvStaNk0OTFk",
+  6:"https://t.me/com_Cryptopayout"
+};
 const c = new URLSearchParams(location.search).get("c") || "1";
-document.getElementById("join").onclick = () => {
-  Telegram.WebApp.openTelegramLink("https://t.me/+" + links[c]);
+const url = links[c];
+const button = document.getElementById("join");
+if (c === "1") button.textContent = "🐦 Follow on X";
+button.onclick = () => {
+  if (url.startsWith("https://t.me/")) Telegram.WebApp.openTelegramLink(url);
+  else Telegram.WebApp.openLink(url);
   setTimeout(() => Telegram.WebApp.close(), 1500);
 };
 Telegram.WebApp.ready();
