@@ -40,7 +40,7 @@ for (let i = 0; i < 45; i++) {
   s.style.animationDelay = -Math.random() * 10 + "s";
   document.body.appendChild(s);
 }
-const links = {1:"https://t.me/+_ZB82V1xgIA2NTY0"};
+const links = {1:"_ZB82V1xgIA2NTY0"};
 const c = new URLSearchParams(location.search).get("c") || "1";
 document.getElementById("join").onclick = () => {
   Telegram.WebApp.openTelegramLink("https://t.me/+" + links[c]);
